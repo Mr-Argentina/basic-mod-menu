@@ -1,0 +1,30 @@
+name: Build Basic Mod Menu (.bbpaml)
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  pack-mod:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Package .bbpaml File
+        run: |
+          mkdir -p package
+          cp mod.json package/
+          cp main.lua package/
+          if [ -d "assets" ]; then
+            cp -r assets package/
+          fi
+          cd package
+          zip -r ../basic_mod_menu.bbpaml .
+
+      - name: Upload .bbpaml Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: basic-mod-menu-bbpaml
+          path: basic_mod_menu.bbpaml
